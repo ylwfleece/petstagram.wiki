@@ -67,7 +67,6 @@ As an unauthorized user, I want to be able to login to the website via a form, s
 
 # Signup
 
----
 
 As an unauthorized user, I want to be able to sign up for the website via a signup form, so that I can access Bad Reads.
 
@@ -204,7 +203,6 @@ As a logged-in user, I want to logout via a button on the navigation bar, so tha
    - **When** I hit the logout button
    - **Then** the server will redirect to the root '/' route
 
----
 
 # Posts
 
@@ -230,9 +228,22 @@ As a logged-in user, I want to be able to post images(/videos) with captions to 
     * Users will have one caption for a set of pictures(/videos) in a new post
 
 ## Acceptance Criteria
- 
-
---- 
+ 1. Given that I'm a logged-out user and
+    * When I'm on the `/` route
+    * Then there will be a landing page that will direct logged-out users to a login or signup form
+ 2. Given that I'm a logged-out user and
+    * When I'm on the `/posts/new` route
+    * Then I will receive an error that notifies me that I need to be logged in to post
+    * And I will be redirected to the `/login` route
+ 3. Given that I'm a logged-in user and
+    * When I'm on the `/posts/new` route
+    * Then I will see a form that allows me to create a new post
+ 4. When I try to fill out the form without a caption
+    * Then I will see an error message at the top of the form that displays `Please provide a caption for your post`
+ 5. When I try to fill out the form without providing an acceptable image type
+    * Then I will see an error message at the top of the form that displays `Please select an approved image type`
+ 6. When I fill out the form and it is successfully submitted
+    * Then I will be redirected to the `/users/:id/posts` route
 
 # Commenting on posts
 
@@ -240,7 +251,7 @@ As a logged-in user, I want to be able to comment on my own and other users' pos
 
 ## Questions
  * What routes will be used for commenting?
-    * The `/comments/new` route will be used for commenting
+    * The `/comments` route will be used for commenting
  * Will users be prevented from commenting on certain posts?
     * Users will be able to comment on any post
  * Will users be able to comment an unlimited number of times?
@@ -253,9 +264,21 @@ As a logged-in user, I want to be able to comment on my own and other users' pos
     * Users will be able to delete their comments, (but not edit)
 
 ## Acceptance Criteria
-
-
----
+ 1. Given that I'm a logged-out user and
+    * When I'm on the `/posts/:id` route
+    * Then I will receive an error that notifies me that I need to be logged in to view the post
+    * And I will be redirected to the `/login` route
+ 2. Given that I'm a logged-in user and
+    * When I'm on the `/posts/:id` route
+    * Then I will see an input field below the post where I can fill out the content for a new comment
+    * And I will see a `Post` button that, when clicked, will append my new comment to the list of existing comments on the post
+ 3. When the input field is empty
+    * Then the `Post` button will be disabled
+ 4. Given that I'm a logged-in user and
+    * I have an existing comment on the post
+    * Then I will see a `Delete` button that, when clicked, will remove the comment from the post's comments section
+ 5. Given that I'm a logged-in user 
+    * Then I will be able to see all of the comments associated with a specific post and the users who posted those comments
 
 # Like photos and comments
 
@@ -271,9 +294,15 @@ As a logged-in user, I want to be able to like posts and comments.
     * Users will be able to unlike any post or comment that they have already liked
 
 ## Acceptance Criteria
+ 1. Given that I'm a logged-in user and
+    * I am on the `/posts/:id` route or the `/` route
+    * I will see a heart icon under each post, and next to each comment, that, when clicked, will turn red and trigger a POST request to the `Likes` table
+ 2. When I have already liked a post or comment
+    * Then the red heart icon, when clicked, will turn the heart gray and trigger a DELETE request to the `Likes` table
+ 3. Given that I'm a logged-in user
+    * I will be able to see the total number of `Likes` underneath each post and next to each comment
 
 
----
 # Follows/feed
 
 As a logged-in user, I want to be able to follow other users and see their posts on my feed on the homepage.
@@ -298,9 +327,23 @@ As a logged-in user, I want to be able to follow other users and see their posts
     * Users will be able to unfollow other users if that user is currently being followed
 
 ## Acceptance Criteria
+ 1. Given that I'm a logged-in user and
+    * When I'm on the `/` route
+    * Then there will be a personalized feed including posts from followed users
+ 2. When I'm on another user's profile page
+    * Then I will see a `Follow` button near the top of the page that, when clicked, will send a POST request to the `Follows` table
+    * And the `Follow` button will turn gray and be renamed to `Unfollow`, indicating that I have followed the user
+ 3. When I have already followed another user
+    * Then the gray `Unfollow` button will, when clicked, turn blue and be renamed to `Follow`
+    * And send a DELETE request to the `Follows` table 
+ 4. When I'm on a user's profile page
+    * Then I will see a blue `Followers` button that, when clicked, will redirect me to the `/users/:id/followers` route
+    * And show a list of all followers
+ 5. When I'm on a user's profile page
+    * Then I will see a blue `Following` button that, when clicked, will redirect me to the `/users/:id/following` route
+    * And show a list of all users followed
+ 
 
-
----
 # Search for users (and tags)
 
 As a logged-in user, I want to be able to search for other users (and posts related to a tag)
@@ -316,6 +359,10 @@ As a logged-in user, I want to be able to search for other users (and posts rela
     * Users will search for other users by username
 
 ## Acceptance Criteria
+ 1. Given that I'm a logged-in user and
+    * When I'm on the `/` route
+    * Then I will see a search bar at the top of the page that I can fill out with a search term
+    * And when I press `Enter`, I will be redirected to the `/search?=` route
+ 2. When I'm on the `/search?=` route
+    * Then I will see a list of all users with usernames that match the search query
 
-
----
