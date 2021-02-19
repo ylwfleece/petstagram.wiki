@@ -1,1 +1,69 @@
 Schema of the SQLAlchemy database
+
+
+
+
+## `Users`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| username    | string    | not null, unique |
+| email       | string    | not null, unique |
+| hashedPassword | string | not null |
+| createdAt | datetime | not null |
+| updatedAt | datetime | not null |
+
+
+## `Posts`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| userId      | integer    | not null, foreign key |
+| caption     | text       | not null |
+| createdAt | datetime | not null |
+| updatedAt | datetime | not null |
+* `userId` references `Users` table
+* SQLAlchemy `belongsTo` `Users` association
+
+
+## `Photos`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| postId      | integer    | not null, foreign key |
+| photoKey     | string(S3)  | not null |
+* `postId` references `Posts` table
+* `photoKey` references `Amazon S3`
+* SQLAlchemy `belongsTo` `Posts` association
+
+
+## `Comments`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| postId      | integer    | not null, foreign key |
+| userId      | integer    | not null, foreign key |
+| content     | text       | not null |
+* `userId` references `Users` table
+* `postId` references `Posts` table
+* SQLAlchemy `belongsTo` `Users` association
+* SQLAlchemy `belongsTo` `Posts` association
+
+
+## `Likes`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| userId      | integer    | not null, foreign key |
+| type        | string(1)  | not null |
+| contentId   | integer    | not null, foreign key |
+* `userId` references `Users` table
+* `if type == 'p':`
+   * `contentId` references `Posts` table 
+   * SQLAlchemy `belongsTo` `Posts` table
+*  `if type == 'c':`
+   * `contentId` references `Comments` table
+   * SQLAlchemy `belongsTo` `Comments` table 
+* SQLAlchemy `belongsTo` `Users` association
+
+
