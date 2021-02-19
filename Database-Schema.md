@@ -26,7 +26,7 @@ Schema of the SQLAlchemy database
 | ----------- | --------- | --------------------- |
 | id          | integer    | not null, primary key |
 | userId      | integer    | not null, foreign key |
-| caption     | text       | not null |
+| caption     | text       |  |
 | createdAt | datetime | not null |
 | updatedAt | datetime | not null |
 * `userId` references `Users` table
