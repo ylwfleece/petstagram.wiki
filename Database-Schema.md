@@ -17,6 +17,7 @@ Schema of the SQLAlchemy database
 * SQLAlchemy `hasMany` `Posts` association
 * SQLAlchemy `hasMany` `Comments` association
 * SQLAlchemy `hasMany` `Likes` association
+* SQLAlchemy `hasMany` `Follows` association
 
 
 ## `Posts`
@@ -72,6 +73,16 @@ Schema of the SQLAlchemy database
 *  `if type == 'c':`
    * `contentId` references `Comments` table
    * SQLAlchemy `belongsTo` `Comments` table 
+* SQLAlchemy `belongsTo` `Users` association
+
+## `Follows`
+| column name | data type | details               |
+| ----------- | --------- | --------------------- |
+| id          | integer    | not null, primary key |
+| followerId  | integer   | not null, foreign key |
+| followedId  | integer   | not null, foreign key |
+* `followerId` references `Users` table
+* `followedId` references `Users` table
 * SQLAlchemy `belongsTo` `Users` association
 
 
