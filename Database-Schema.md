@@ -1,6 +1,6 @@
 Schema of the SQLAlchemy database
 
-
+[[https://github.com/lettemax/petstagram/blob/main/images/gymbnbschema.PNG]]
 
 
 ## `Users`
