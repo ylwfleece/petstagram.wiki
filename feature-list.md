@@ -11,8 +11,9 @@ Here is our list of features for Robinkarma:
  * Number of likes
  * Comments section sorted by likes (DESC)
  * (?) Threads maybe
-### 4. Viewing post details w/ comments 
+### 4. Commenting on posts 
  * Comments have username, date, # of likes, profile image
+ * Delete comments (maybe edit)
 ### 5. Like photos and comments
  * One like per account/user
  * Unlike if user has already liked a post/comment
@@ -21,7 +22,7 @@ Here is our list of features for Robinkarma:
  * Unfollow users
  * Display feed of posts from followed users
     * Sorted by most recent 
-    * Username, profile image, post, likes, snippet of comments, "View all (num) comments", "Add a comment..." (hashtags)
+    * Username, profile image, post, likes, snippet of comments, "View all (num) comments", "Add a comment...", (hashtags)
 ### 7. Search for profiles/users 
  * Search list will have username, name, profile image
 
