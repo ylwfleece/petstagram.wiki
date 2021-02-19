@@ -11,13 +11,10 @@ Here is our list of features for Robinkarma:
 ### 5. Like photos and comments
 ### 6. Follows
 ### 7. Search for profiles/users 
-* [.]
-* [.]
 
 
 # Nice to Have
-### 1. Admin login
-  * censor content
-  * mark content
-### 2. Temporary posts 
-  * post temporary photos that appear above feed
+### 1. Videos for posts
+### 2. Hashtags 
+### 3. DM'ing
+### 4. 24hr stories
