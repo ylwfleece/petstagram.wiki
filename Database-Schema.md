@@ -12,6 +12,11 @@ Schema of the SQLAlchemy database
 | hashedPassword | string | not null |
 | createdAt | datetime | not null |
 | updatedAt | datetime | not null |
+* unique constraint on `username`
+* unique constraint on `email`
+* SQLAlchemy `hasMany` `Posts` association
+* SQLAlchemy `hasMany` `Comments` association
+* SQLAlchemy `hasMany` `Likes` association
 
 
 ## `Posts`
@@ -24,6 +29,9 @@ Schema of the SQLAlchemy database
 | updatedAt | datetime | not null |
 * `userId` references `Users` table
 * SQLAlchemy `belongsTo` `Users` association
+* SQLAlchemy `hasMany` `Photos` association
+* SQLAlchemy `hasMany` `Comments` association
+* SQLAlchemy `hasMAny` `Likes` association
 
 
 ## `Photos`
@@ -48,7 +56,7 @@ Schema of the SQLAlchemy database
 * `postId` references `Posts` table
 * SQLAlchemy `belongsTo` `Users` association
 * SQLAlchemy `belongsTo` `Posts` association
-
+* SQLAlchemy `hasMany` `Likes` association
 
 ## `Likes`
 | column name | data type | details               |
