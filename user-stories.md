@@ -203,3 +203,119 @@ As a logged-in user, I want to logout via a button on the navigation bar, so tha
 
    - **When** I hit the logout button
    - **Then** the server will redirect to the root '/' route
+
+---
+
+# Posts
+
+As a logged-in user, I want to be able to post images(/videos) with captions to the website via a form.
+
+## Questions
+ * What routes will be used for posting?
+    * The `/posts/new` route will be used for posting
+    * (Maybe a modal on `/posts`, if we have time)
+ * Will the user be able to tag other users in a new post?
+    * (Maybe)
+ * What content will the post display?
+    * The post will display a snippet of comments
+    * (Tags)
+    * Number of likes
+    * Profile picture and username
+ * What is required for a user to post?
+    * Users must be logged in to post
+    * Users must have a caption for each new post
+    * Users must upload a valid picture(/video) file for each new post
+ * Will users be able to upload multiple pictures(/videos) for new posts?
+    * Users will be able to upload multiple pictures(/videos), up to 8, at once for a new post
+    * Users will have one caption for a set of pictures(/videos) in a new post
+
+## Acceptance Criteria
+ 
+
+--- 
+
+# Commenting on posts
+
+As a logged-in user, I want to be able to comment on my own and other users' posts.
+
+## Questions
+ * What routes will be used for commenting?
+    * The `/comments/new` route will be used for commenting
+ * Will users be prevented from commenting on certain posts?
+    * Users will be able to comment on any post
+ * Will users be able to comment an unlimited number of times?
+    * Users will not be limited to a certain number of comments
+ * Will users be able to post comments that are not text-only?
+    * Users will only be able to comment with text, (tags), (emojis)
+ * Will users be able to comment on their own posts?
+    * Users will be able to comment on their own posts
+ * Will users be able to update their comments?
+    * Users will be able to delete their comments, (but not edit)
+
+## Acceptance Criteria
+
+
+---
+
+# Like photos and comments
+
+As a logged-in user, I want to be able to like posts and comments.
+
+## Questions
+ * What routes will be used for liking posts and comments?
+    * The `/likes` route will be used for liking posts and comments
+       * Columns: id, c_or_p, c/p_id, liker_id
+ * Will users be able to like multiple times on the same post or comment?
+    * Users will be able to like each unique post or comment once
+ * Will users be able to unlike a post or comment that has been liked before?
+    * Users will be able to unlike any post or comment that they have already liked
+
+## Acceptance Criteria
+
+
+---
+# Follows/feed
+
+As a logged-in user, I want to be able to follow other users and see their posts on my feed on the homepage.
+
+## Questions
+ * What routes will be used for a user's feed?
+    * The `/` route will be used for each users' feeds
+ * What routes will be used for new follows?
+    * The `/follows` route will be used to handle new follows
+ * What order will the users' posts be displayed?
+    * The users' posts will be ordered by most recent
+ * Will users be able to change the order by which they view posts?
+    * Users will be able to sort posts by number of likes or by most recent
+ * Will users be able to follow other users?
+    * Users will be able to follow other users if that user is not currently being followed
+ * Will users be able to view their followers?
+    * Users will be able to view all other users that are currently followers
+       * The `/user/:id/followers` route will be used to view all of a particular user's followers
+ * Will users be required to accept follow request?
+    * Users will not be required to accept new follow requests
+ * Will users be able to unfollow other users?
+    * Users will be able to unfollow other users if that user is currently being followed
+
+## Acceptance Criteria
+
+
+---
+# Search for users (and tags)
+
+As a logged-in user, I want to be able to search for other users (and posts related to a tag)
+
+## Questions
+ * What routes will be used for searching?
+    * The `/search?=` route will be used to search for other users (and tags)
+ * What will users see after a search query?
+    * Users will see only a username, profile picture
+ * What will happen if you search for a user that does not exist?
+    * Users will see a message that states, `User not found`
+ * How will users be able to search for other users?
+    * Users will search for other users by username
+
+## Acceptance Criteria
+
+
+---
