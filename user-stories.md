@@ -224,7 +224,7 @@ As a logged-in user, I want to be able to post images(/videos) with captions to 
     * Users must have a caption for each new post
     * Users must upload a valid picture(/video) file for each new post
  * Will users be able to upload multiple pictures(/videos) for new posts?
-    * Users will be able to upload multiple pictures(/videos), up to 8, at once for a new post
+    * Users will be able to upload multiple pictures(/videos), up to 4, at once for a new post
     * Users will have one caption for a set of pictures(/videos) in a new post
 
 ## Acceptance Criteria
@@ -238,11 +238,15 @@ As a logged-in user, I want to be able to post images(/videos) with captions to 
  3. Given that I'm a logged-in user and
     * When I'm on the `/posts/new` route
     * Then I will see a form that allows me to create a new post
- 4. When I try to fill out the form without a caption
+ 4. When I try to submit the form without a caption
     * Then I will see an error message at the top of the form that displays `Please provide a caption for your post`
- 5. When I try to fill out the form without providing an acceptable image type
+ 5. When I try to submit the form without providing an image
+    * Then I will see an error message at the top of the form that displays `Please provide an image your post`
+ 6. When I try to submit the form without providing an acceptable image type
     * Then I will see an error message at the top of the form that displays `Please select an approved image type`
- 6. When I fill out the form and it is successfully submitted
+ 7. When I try to submit the form with more than 4 appended images
+    * Then I will see an error message at the top of the form that displays `Maximum of 4 images allowed`
+ 8. When I fill out the form and it is successfully submitted
     * Then I will be redirected to the `/users/:id/posts` route
 
 # Commenting on posts
