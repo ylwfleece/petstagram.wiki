@@ -20,15 +20,15 @@ As an unauthorized user, I want to be able to login to the website via a form, s
 
 - Will we allow OAuth authentication via a third party?
 
-  - Not yet -- we haven't learned it
+  - No
 
 - What happens if the user doesn't exist yet?
 
-  - Display the message User authentication failed. Please try again.
+  - Display the message "User authentication failed. Please try again."
 
 - What happens if the user enters the wrong password?
 
-  - Display the message User authentication failed. Please try again.
+  - Display the message "User authentication failed. Please try again."
 
 - Should this story include allowing a user to reset their password?
 
