@@ -238,15 +238,13 @@ As a logged-in user, I want to be able to post images(/videos) with captions to 
  3. Given that I'm a logged-in user and
     * When I'm on the `/posts/new` route
     * Then I will see a form that allows me to create a new post
- 4. When I try to submit the form without a caption
-    * Then I will see an error message at the top of the form that displays `Please provide a caption for your post`
- 5. When I try to submit the form without providing an image
+ 4. When I try to submit the form without providing an image
     * Then I will see an error message at the top of the form that displays `Please provide an image your post`
- 6. When I try to submit the form without providing an acceptable image type
+ 5. When I try to submit the form without providing an acceptable image type
     * Then I will see an error message at the top of the form that displays `Please select an approved image type`
- 7. When I try to submit the form with more than 4 appended images
+ 6. When I try to submit the form with more than 4 appended images
     * Then I will see an error message at the top of the form that displays `Maximum of 4 images allowed`
- 8. When I fill out the form and it is successfully submitted
+ 7. When I fill out the form and it is successfully submitted
     * Then I will be redirected to the `/users/:id/posts` route
 
 # Commenting on posts
@@ -283,6 +281,7 @@ As a logged-in user, I want to be able to comment on my own and other users' pos
     * Then I will see a `Delete` button that, when clicked, will remove the comment from the post's comments section
  5. Given that I'm a logged-in user 
     * Then I will be able to see all of the comments associated with a specific post and the users who posted those comments
+      * Include user's username and profile photo with comment
 
 # Like photos and comments
 
@@ -319,7 +318,7 @@ As a logged-in user, I want to be able to follow other users and see their posts
  * What order will the users' posts be displayed?
     * The users' posts will be ordered by most recent
  * Will users be able to change the order by which they view posts?
-    * Users will be able to sort posts by number of likes or by most recent
+    * (Users will be able to sort posts by number of likes)
  * Will users be able to follow other users?
     * Users will be able to follow other users if that user is not currently being followed
  * Will users be able to view their followers?
