@@ -1,4 +1,4 @@
-Here is our list of features for Robinkarma:
+Here is our list of features for Petstagram:
 
 # MVP
 ### 1. Hosting on Heroku
