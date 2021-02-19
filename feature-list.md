@@ -7,11 +7,23 @@ Here is our list of features for Robinkarma:
 * Users can use a demo login to try the site
 * Users can't use certain features without logging in (posting, etc)
 ### 3. Posts
+ * Image with caption, date, username
+ * Number of likes
+ * Comments section sorted by likes (DESC)
+ * (?) Threads maybe
 ### 4. Viewing post details w/ comments 
+ * Comments have username, date, # of likes, profile image
 ### 5. Like photos and comments
-### 6. Follows
+ * One like per account/user
+ * Unlike if user has already liked a post/comment
+### 6. Follows/feed
+ * Display a list of followers/following for each user
+ * Unfollow users
+ * Display feed of posts from followed users
+    * Sorted by most recent 
+    * Username, profile image, post, likes, snippet of comments, "View all (num) comments", "Add a comment..." (hashtags)
 ### 7. Search for profiles/users 
-
+ * Search list will have username, name, profile image
 
 # Nice to Have
 ### 1. Videos for posts
