@@ -6,11 +6,11 @@ Here is our list of features for Robinkarma:
 * Sign in, sign out, sign up
 * Users can use a demo login to try the site
 * Users can't use certain features without logging in (posting, etc)
-### 3. Browsing photos
-### 4. Viewing photo detail w/ comments 
-### 5. feature
-### 6. feature
-### 7. feature 
+### 3. Posts
+### 4. Viewing post details w/ comments 
+### 5. Like photos and comments
+### 6. Follows
+### 7. Search for profiles/users 
 * [.]
 * [.]
 
