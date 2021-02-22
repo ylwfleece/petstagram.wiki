@@ -66,15 +66,14 @@ Schema of the SQLAlchemy database
 | id          | integer    | not null, primary key |
 | userId      | integer    | not null, foreign key |
 | type        | string(1)  | not null |
-| contentId   | integer    | not null, foreign key |
+| postId   | integer    | foreign key |
+| commentId   | integer    | foreign key |
 * `userId` references `Users` table
-* `if type == 'p':`
-   * `contentId` references `Posts` table 
-   * SQLAlchemy `belongsTo` `Posts` table
-*  `if type == 'c':`
-   * `contentId` references `Comments` table
-   * SQLAlchemy `belongsTo` `Comments` table 
-* SQLAlchemy `belongsTo` `Users` association
+ * SQLAlchemy `belongsTo` `Users` table 
+* `postId` references `Posts` table 
+ * SQLAlchemy `belongsTo` `Posts` table
+* `commentId` references `Comments` table
+ * SQLAlchemy `belongsTo` `Comments` table 
 
 ## `Follows`
 | column name | data type | details               |
