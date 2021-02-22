@@ -65,7 +65,6 @@ Schema of the SQLAlchemy database
 | ----------- | --------- | --------------------- |
 | id          | integer    | not null, primary key |
 | userId      | integer    | not null, foreign key |
-| type        | string(1)  | not null |
 | postId   | integer    | foreign key |
 | commentId   | integer    | foreign key |
 * `userId` references `Users` table
